@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111019">
+  <meta name="description" content="Sonora — a free place to listen, collect tracks and share thoughts.">
+  <title>Sonora — your sound, your space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">s.</span><span>sonora</span></a>
+      <div class="nav-label">DISCOVER</div>
+      <button class="nav-item active" data-view="all"><span>◫</span> All tracks</button>
+      <button class="nav-item" data-view="playlist"><span>♡</span> Your playlist</button>
+      <div class="side-note"><div class="note-orb">♫</div><b>Made for the moments</b><p>A little corner of the internet for the music you love.</p></div>
+      <div class="sidebar-bottom"><span class="pulse"></span> Free listening, always</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">YOUR SOUND <span>/</span> <b id="page-title">ALL TRACKS</b></div>
+        <div class="account-area">
+          <span id="user-label" class="user-label"></span>
+          <button class="outline-btn" id="auth-open">Sign in</button>
+          <button class="outline-btn hidden" id="logout-btn">Sign out</button>
+        </div>
+      </header>
+      <section class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="tiny-dot"></span> YOUR PERSONAL SOUNDTRACK</div>
+          <h1>Find your<br><em>frequency.</em></h1>
+          <p>Press play. Set the mood. Keep the tracks that stay with you.</p>
+          <a class="hero-link" href="#library">Explore the library <span>↘</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+          <div class="art-disc"><div class="disc-core">s.</div></div>
+          <div class="art-star star-a">✳</div><div class="art-star star-b">✦</div>
+          <div class="art-caption">VOL. 01<br><b>THE FIRST LISTEN</b></div>
+        </div>
+      </section>
+
+      <section id="library" class="library">
+        <div class="section-head"><div><div class="eyebrow muted">THE COLLECTION</div><h2 id="list-heading">All tracks <span id="track-count">05</span></h2></div>
+          <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Find a track..." aria-label="Search tracks"></div>
+        </div>
+        <div class="track-list" id="track-list"></div>
+        <div class="empty-state hidden" id="empty-state">Nothing here yet. Add a track to your playlist or try another search.</div>
+      </section>
+      <footer><span>SONORA © 2026</span><a href="#credits">CREDITS & MUSIC SOURCES ↗</a><span>MADE TO BE LISTENED TO</span></footer>
+    </main>
+  </div>
+
+  <div class="player">
+    <div class="now-playing"><div class="mini-cover" id="mini-cover">♫</div><div class="now-meta"><b id="now-title">Choose a track</b><span id="now-artist">Your next favourite is waiting</span></div></div>
+    <div class="player-controls"><div class="control-buttons"><button id="prev" aria-label="Previous track">⏮</button><button class="play-button" id="play" aria-label="Play">▶</button><button id="next" aria-label="Next track">⏭</button></div><div class="timeline"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="duration">0:00</span></div></div>
+    <div class="volume"><span>♫</span><input id="volume" type="range" min="0" max="1" step=".01" value=".8" aria-label="Volume"></div>
+    <audio id="audio" preload="metadata"></audio>
+  </div>
+
+  <div class="modal-backdrop hidden" id="auth-modal">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="auth-close" aria-label="Close">×</button>
+      <div class="modal-kicker">WELCOME TO SONORA</div><h2 id="modal-title">Your sound<br><em>starts here.</em></h2>
+      <div class="tabs"><button class="tab active" data-auth="login">Sign in</button><button class="tab" data-auth="register">Create account</button></div>
+      <form id="auth-form"><label>Username<input id="username" autocomplete="username" minlength="3" maxlength="20" required placeholder="your_name"></label><label>Password<input id="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required placeholder="At least 10 characters"></label><button class="primary-btn" id="auth-submit">Sign in <span>→</span></button></form>
+      <p class="form-message" id="auth-message" aria-live="polite"></p><p class="fine-print">Accounts keep your playlist and comments in sync on this site.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="comments-modal">
+    <section class="modal comments-modal" role="dialog" aria-modal="true" aria-labelledby="comments-title">
+      <button class="modal-close" id="comments-close" aria-label="Close">×</button>
+      <div class="modal-kicker">LISTEN TOGETHER</div><h2 id="comments-title">Track <em>conversation.</em></h2>
+      <div id="comments-list" class="comments-list"></div>
+      <form id="comment-form"><label for="comment-text">Add your thought</label><textarea id="comment-text" maxlength="500" rows="3" placeholder="What does this track make you feel?" required></textarea><button class="primary-btn">Post comment <span>→</span></button></form>
+      <p class="form-message" id="comment-message" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="credits" id="credits"><div class="credits-inner"><div class="eyebrow muted">A NOTE ON THE MUSIC</div><h2>All love to<br><em>the artists.</em></h2><p>Music belongs to the people who make it. Artist and release credits are listed below. Publicly hosting audio requires the appropriate rights or permission from the rights holders.</p><div id="credits-list"></div></div></section>
+  <script src="/app.js"></script>
+</body></html>
